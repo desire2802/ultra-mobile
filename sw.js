@@ -1,11 +1,11 @@
-const CACHE='ultra-mobile-5.1.0';
+const CACHE='ultra-mobile-5.2.0';
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const url=p=>new URL(p,self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   const responses=await Promise.all(FILES.map(p=>fetch(url(p),{cache:'reload'})));
   if(responses.some(r=>!r.ok))throw Error('Incomplete offline cache');
-  if(!(await responses[0].clone().text()).includes('V5.1.0'))throw Error('Version mismatch');
+  if(!(await responses[0].clone().text()).includes('V5.2.0'))throw Error('Version mismatch');
   await Promise.all(FILES.map((p,i)=>cache.put(url(p),responses[i])));
   await self.skipWaiting();
 })()));
